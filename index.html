@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plombear — advanced Pot-Limit Omaha equity calculator and range analysis tool. Analyze boards, calculate equity, and crush PLO games.">
+    <meta name="keywords" content="PLO, Omaha, poker, calculator, equity, range analysis, Flopzilla, poker tools">
+    <title>Plombear — Advanced PLO Equity Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">
+                <img src="logo.png" alt="Plombear" class="nav-logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features" data-i18n="nav.features">Features</a></li>
+                <li><a href="#trust" data-i18n="nav.security">Security</a></li>
+                <li><a href="#screenshots" data-i18n="nav.screenshots">Screenshots</a></li>
+                <li><a href="#" class="btn btn-nav" onclick="openBetaModal(); return false;" data-i18n="nav.joinBeta">🧪 Join Beta</a></li>
+            </ul>
+            <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()" aria-label="Switch language">
+                <span class="lang-flag" id="langFlag">🇬🇧</span>
+                <span class="lang-code" id="langCode">EN</span>
+            </button>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-glow"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge" data-i18n="hero.badge">🐻 Built for PLO players</div>
+                <h1 data-i18n-html="hero.title">Master PLO with <span class="gradient-text">Plombear</span></h1>
+                <p class="hero-subtitle" data-i18n="hero.subtitle">Advanced equity calculator and range analysis tool designed specifically for Pot-Limit Omaha. Analyze boards, explore ranges, and make better decisions at the table.</p>
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary btn-lg" onclick="openBetaModal(); return false;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                        <span data-i18n="hero.cta">Join Beta Test</span>
+                    </a>
+                    <a href="#features" class="btn btn-ghost btn-lg" data-i18n="hero.learnMore">Learn More ↓</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-value">4</span>
+                        <span class="stat-label" data-i18n="hero.stat1">Card Omaha</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value">PLO</span>
+                        <span class="stat-label" data-i18n="hero.stat2">Specialized</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value">Fast</span>
+                        <span class="stat-label" data-i18n="hero.stat3">Calculations</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-logo-wrapper">
+                    <img src="logo.png" alt="Plombear Logo" class="hero-logo">
+                    <div class="hero-logo-glow"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span data-i18n="hero.scroll">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="features.tag">Features</span>
+                <h2 data-i18n-html="features.title">Everything you need to <span class="gradient-text">crush PLO</span></h2>
+                <p data-i18n="features.subtitle">Powerful tools designed specifically for Pot-Limit Omaha analysis</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    </div>
+                    <h3 data-i18n="features.equity.title">Equity Calculator</h3>
+                    <p data-i18n="features.equity.desc">Calculate equity for any PLO hand against ranges with lightning-fast enumeration engine.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    </div>
+                    <h3 data-i18n="features.range.title">Range Editor</h3>
+                    <p data-i18n="features.range.desc">Build and save custom PLO ranges with intuitive visual interface. Filter by suits, gaps, and hand categories.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </div>
+                    <h3 data-i18n="features.board.title">Board Analysis</h3>
+                    <p data-i18n="features.board.desc">Explore how different boards interact with ranges. See which flops favor your range vs opponents.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3 data-i18n="features.instant.title">Instant Results</h3>
+                    <p data-i18n="features.instant.desc">Optimized for PLO complexity — get results in seconds, not minutes. Multi-threaded calculation engine.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <h3 data-i18n="features.categories.title">Hand Categories</h3>
+                    <p data-i18n="features.categories.desc">Auto-classify hands into categories: wraps, rundowns, double-suited, paired, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <h3 data-i18n="features.save.title">Save &amp; Export</h3>
+                    <p data-i18n="features.save.desc">Save your analysis sessions and export results. Build your PLO study library over time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Safety Section -->
+    <section class="trust" id="trust">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="trust.tag">🛡️ Security</span>
+                <h2 data-i18n-html="trust.title">Your PC is <span class="gradient-text">safe with us</span></h2>
+                <p data-i18n="trust.subtitle">We take security seriously. Here is why you can trust Plombear.</p>
+            </div>
+
+            <div class="trust-vt-banner" id="trust-vt-banner">
+                <div class="trust-vt-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <div class="trust-vt-text">
+                    <h3 data-i18n="trust.vt.title">0 / 70 detections on VirusTotal</h3>
+                    <p data-i18n="trust.vt.desc">Scanned by 70+ antivirus engines — zero threats found</p>
+                </div>
+                <a href="https://www.virustotal.com/" target="_blank" rel="noopener" class="btn btn-ghost trust-vt-btn" data-i18n="trust.vt.btn">
+                    View Full Report →
+                </a>
+            </div>
+
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="trust-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h4 data-i18n="trust.noAdmin.title">No Admin Rights</h4>
+                    <p data-i18n="trust.noAdmin.desc">Runs without elevated privileges. No system-level changes.</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line x1="1" y1="1" x2="23" y2="23" stroke-width="2.5"/></svg>
+                    </div>
+                    <h4 data-i18n="trust.noScreen.title">No Screen Reading</h4>
+                    <p data-i18n="trust.noScreen.desc">Does not capture or read your screen, poker tables, or other apps.</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="1" y1="1" x2="23" y2="23" stroke-width="2.5"/></svg>
+                    </div>
+                    <h4 data-i18n="trust.noData.title">No Data Collection</h4>
+                    <p data-i18n="trust.noData.desc">Your hand histories and analysis stay on your machine. Nothing is sent to our servers.</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    </div>
+                    <h4 data-i18n="trust.offline.title">Offline-First</h4>
+                    <p data-i18n="trust.offline.desc">All calculations run locally. No internet needed for core features.</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <h4 data-i18n="trust.portable.title">Portable Version</h4>
+                    <p data-i18n="trust.portable.desc">Do not trust installers? Download the .zip portable version — no setup required.</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h4 data-i18n="trust.sha.title">SHA-256 Verified</h4>
+                    <p data-i18n="trust.sha.desc">Every release includes a checksum so you can verify the file integrity.</p>
+                </div>
+            </div>
+
+            <div class="trust-details" id="trust-details">
+                <button class="trust-details-toggle" id="trust-details-toggle" onclick="toggleTrustDetails()">
+                    <span data-i18n="trust.details.toggle">Technical Security Details</span>
+                    <svg class="trust-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="trust-details-content" id="trust-details-content">
+                    <div class="trust-detail-items">
+                        <div class="trust-detail-item">
+                            <span class="trust-detail-label" data-i18n="trust.details.hash">File Hash (SHA-256)</span>
+                            <code class="trust-detail-value" id="trust-hash">e3b0c44298fc1c149afbf4c8996fb924...a7f9</code>
+                        </div>
+                        <div class="trust-detail-item">
+                            <span class="trust-detail-label" data-i18n="trust.details.version">Latest Version</span>
+                            <span class="trust-detail-value">v0.9.1-beta</span>
+                        </div>
+                        <div class="trust-detail-item">
+                            <span class="trust-detail-label" data-i18n="trust.details.framework">Framework</span>
+                            <span class="trust-detail-value">.NET / WPF (Windows native)</span>
+                        </div>
+                        <div class="trust-detail-item">
+                            <span class="trust-detail-label" data-i18n="trust.details.network">Network Access</span>
+                            <span class="trust-detail-value" data-i18n="trust.details.networkVal">License check only (optional)</span>
+                        </div>
+                        <div class="trust-detail-item">
+                            <span class="trust-detail-label" data-i18n="trust.details.smartscreen">Windows SmartScreen</span>
+                            <span class="trust-detail-value" data-i18n-html="trust.details.smartscreenVal">May show a warning for new software — <a href="#" class="trust-link" onclick="openSmartScreenModal(); return false;">how to bypass</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SmartScreen Help Modal -->
+    <div class="modal-overlay" id="smartScreenModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeSmartScreenModal()" aria-label="Close">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon">🪟</div>
+                <h2 data-i18n="smartscreen.title">Windows SmartScreen</h2>
+                <p data-i18n="smartscreen.subtitle">This is normal for new, unsigned software</p>
+            </div>
+            <div class="smartscreen-steps">
+                <div class="smartscreen-step">
+                    <div class="smartscreen-step-num">1</div>
+                    <p data-i18n-html="smartscreen.step1">When you see <strong>"Windows protected your PC"</strong>, click <strong>"More info"</strong></p>
+                </div>
+                <div class="smartscreen-step">
+                    <div class="smartscreen-step-num">2</div>
+                    <p data-i18n-html="smartscreen.step2">Then click <strong>"Run anyway"</strong></p>
+                </div>
+                <div class="smartscreen-step">
+                    <div class="smartscreen-step-num">3</div>
+                    <p data-i18n-html="smartscreen.step3">This happens because we do not have a code-signing certificate yet — the app is safe to run. <strong>Verify with VirusTotal</strong> if unsure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screenshots Section -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="screenshots.tag">Preview</span>
+                <h2 data-i18n-html="screenshots.title">See <span class="gradient-text">Plombear</span> in action</h2>
+                <p data-i18n="screenshots.subtitle">Clean interface designed for efficient PLO analysis</p>
+            </div>
+            <div class="screenshots-showcase">
+                <div class="screenshot-card main-screenshot">
+                    <div class="screenshot-placeholder">
+                        <div class="placeholder-content">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span data-i18n="screenshots.main">Main Interface Screenshot</span>
+                            <span class="placeholder-hint" data-i18n="screenshots.hint">Replace with your screenshot</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="screenshot-card">
+                    <div class="screenshot-placeholder small">
+                        <div class="placeholder-content">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span data-i18n="screenshots.range">Range Editor</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="screenshot-card">
+                    <div class="screenshot-placeholder small">
+                        <div class="placeholder-content">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span data-i18n="screenshots.equity">Equity Results</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beta CTA Section -->
+    <section class="beta-cta" id="beta">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="beta.tag">🧪 Beta</span>
+                <h2 data-i18n-html="beta.title">Be the first to <span class="gradient-text">try Plombear</span></h2>
+                <p data-i18n="beta.subtitle">We are looking for PLO players to test the app and share feedback</p>
+            </div>
+            <div class="beta-card-wrapper">
+                <div class="beta-card">
+                    <div class="pricing-card-glow"></div>
+                    <div class="beta-icon">🐻</div>
+                    <h3 data-i18n="beta.cardTitle">Join the Beta Test</h3>
+                    <p class="beta-description" data-i18n="beta.cardDesc">Get early access to Plombear before public launch. Help shape the product with your feedback.</p>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="beta.free">Free access during beta</span>
+                        </li>
+                        <li>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="beta.allFeatures">All features unlocked</span>
+                        </li>
+                        <li>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="beta.directLine">Direct line to developers</span>
+                        </li>
+                        <li>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="beta.discount">Discount on launch</span>
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary btn-lg btn-full" onclick="openBetaModal()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                        <span data-i18n="beta.request">Request Beta Access</span>
+                    </button>
+                    <p class="pricing-note" data-i18n="beta.note">Limited spots · No credit card required</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download" id="download">
+        <div class="container">
+            <div class="download-card">
+                <div class="download-content">
+                    <h2 data-i18n-html="download.title">Ready to level up your <span class="gradient-text">PLO game</span>?</h2>
+                    <p data-i18n="download.subtitle">Sign up for the beta test and be the first to try Plombear.</p>
+                    <div class="download-actions">
+                        <button class="btn btn-primary btn-lg" onclick="openBetaModal()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span data-i18n="download.cta">Join Beta Test</span>
+                        </button>
+                    </div>
+                    <p class="download-note" data-i18n="download.note">Free during beta · Windows 10+ · 64-bit</p>
+                </div>
+                <div class="download-visual">
+                    <img src="logo.png" alt="Plombear" class="download-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Plombear" class="footer-logo">
+                    <p data-i18n-html="footer.desc">Advanced PLO equity calculator<br>and range analysis tool.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer.product">Product</h4>
+                    <a href="#features" data-i18n="footer.features">Features</a>
+                    <a href="#beta" data-i18n="footer.betaTest">Beta Test</a>
+                    <a href="#" onclick="openBetaModal(); return false;" data-i18n="footer.joinBeta">Join Beta</a>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer.support">Support</h4>
+                    <a href="https://t.me/" target="_blank">Telegram</a>
+                    <a href="https://discord.gg/" target="_blank">Discord</a>
+                    <a href="mailto:support@plombear.com">Email</a>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer.legal">Legal</h4>
+                    <a href="#" data-i18n="footer.terms">Terms of Service</a>
+                    <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
+                    <a href="#" data-i18n="footer.refund">Refund Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copy">© 2025 Plombear. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Beta Modal -->
+    <div class="modal-overlay" id="betaModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeBetaModal()" aria-label="Close">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon">🐻</div>
+                <h2 data-i18n="modal.title">Join the Beta Test</h2>
+                <p data-i18n="modal.subtitle">Leave your contact and we will send you access</p>
+            </div>
+            <form class="modal-form" id="betaForm" onsubmit="submitBetaForm(event)">
+                <div class="form-group">
+                    <label for="beta-email" data-i18n="modal.email">Email</label>
+                    <input type="email" id="beta-email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="beta-telegram">
+                        <span data-i18n="modal.telegram">Telegram</span>
+                        <span class="optional" data-i18n="modal.optional">(optional)</span>
+                    </label>
+                    <input type="text" id="beta-telegram" name="telegram" placeholder="@username">
+                </div>
+                <div class="form-group">
+                    <label for="beta-stakes">
+                        <span data-i18n="modal.stakes">What stakes do you play?</span>
+                        <span class="optional" data-i18n="modal.optional">(optional)</span>
+                    </label>
+                    <select id="beta-stakes" name="stakes">
+                        <option value="" data-i18n="modal.stakesSelect">Select...</option>
+                        <option value="micro" data-i18n="modal.stakesMicro">Micro (NL2-NL25)</option>
+                        <option value="low" data-i18n="modal.stakesLow">Low (NL50-NL100)</option>
+                        <option value="mid" data-i18n="modal.stakesMid">Mid (NL200-NL500)</option>
+                        <option value="high" data-i18n="modal.stakesHigh">High (NL1000+)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-full" data-i18n="modal.submit">
+                    Request Access
+                </button>
+            </form>
+            <div class="modal-success" id="betaSuccess" style="display:none;">
+                <div class="success-icon">✅</div>
+                <h3 data-i18n="modal.successTitle">You are on the list!</h3>
+                <p data-i18n="modal.successDesc">We will reach out soon with beta access details.</p>
+                <button class="btn btn-ghost btn-lg" onclick="closeBetaModal()" data-i18n="modal.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n1.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
